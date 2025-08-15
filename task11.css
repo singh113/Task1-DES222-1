@@ -1,0 +1,236 @@
+/* ===== Canvas & base ===== */
+:root{
+  /* Desktop frame (Figma) */
+  --frame-w: 1440px;
+  --content-w: 1184px;       /* 1440 - 128 - 128 */
+  --scale: 1;                /* desktop scale = 1 */
+  --gutter: 16px;
+
+  --ink:#222;
+  --bg:#f5f5f5;
+  --font: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* sizes you asked for (we’ll scale these) */
+  --s1-img: 586px;           /* section 1 image w=h */
+  --s1-box-h: 780px;
+
+  --w584: 584px;
+  --w582: 582px;
+  --w580: 580px;
+  --w380: 380px;
+
+  --h640: 640px;
+  --h570: 570px;
+  --h581: 581px;
+
+  /* type */
+  --h2: 32px;                /* default h2 unless overridden */
+  --h2-mobile: 20px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Center the artboard */
+.frame{
+  width: var(--frame-w);
+  margin: 0 auto;
+  min-height: 5806px; /* Figma page height */
+  background: transparent;
+}
+
+/* Sections centered inside margins (content width) */
+.section{
+  width: var(--content-w);
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+/* ===== Banner (w 1184 × h 110) ===== */
+.banner{
+  width: var(--content-w);
+  height: 110px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  background: #c48a88;
+}
+.banner h1{
+  margin:0;color:#fff;font-weight:800;letter-spacing:.06em;font-size:28px;
+}
+
+/* ===== Section 1 (center block 586 × 780) ===== */
+.s1{display:grid;place-items:center}
+.s1__box{
+  width: calc(var(--s1-img) * var(--scale));
+  height: calc(var(--s1-box-h) * var(--scale));
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+}
+.s1__img{
+  width: calc(var(--s1-img) * var(--scale));
+  height: calc(var(--s1-img) * var(--scale));
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+  object-fit: cover;
+}
+.s1__text{
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left; /* left under image */
+}
+
+/* ===== Generic split (two columns, 16px gutter) ===== */
+.split{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--gutter);
+  align-items: start;         /* top-align text with image */
+}
+
+/* Helpers using Figma px, auto-scaled */
+.w584{ width: calc(var(--w584) * var(--scale)); }
+.w582{ width: calc(var(--w582) * var(--scale)); }
+.w380{ width: calc(var(--w380) * var(--scale)); }
+
+.h640{ height: calc(var(--h640) * var(--scale)); }
+.h570{ height: calc(var(--h570) * var(--scale)); }
+.h581{ height: calc(var(--h581) * var(--scale)); }
+
+.img-box{
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+.text-box{
+  display:flex;
+  flex-direction: column;
+  justify-content: flex-start; /* top */
+  padding: 0;
+}
+.text-box h2{
+  margin: 0 0 10px;
+  font-size: var(--h2);
+  font-weight:800;
+  letter-spacing: .02em;
+}
+.text-box p{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* ===== Section 2 (img 584×640, text 584×640) ===== */
+.s2 .img-box{ width: calc(var(--w584) * var(--scale)); height: calc(var(--h640) * var(--scale)); }
+.s2 .text-box{ width: calc(var(--w584) * var(--scale)); height: calc(var(--h640) * var(--scale)); }
+/* Your special type for S2: heading 16px, body 32px */
+.s2 .text-box h2{ font-size: 64px; }
+.s2 .text-box p{ font-size: 32px; line-height: 1.4; }
+
+/* ===== Section 3 (img 584×570, text 584×570) ===== */
+.s3 .img-box{ width: calc(var(--w584) * var(--scale)); height: calc(var(--h570) * var(--scale)); }
+.s3 .text-box{ width: calc(var(--w584) * var(--scale)); height: calc(var(--h570) * var(--scale)); }
+/* S3 type: heading 16px, body 32px */
+.s3 .text-box h2{ font-size: 64px; }
+.s3 .text-box p{ font-size: 32px; line-height: 1.4; }
+
+/* ===== Section 4 (center image 582×570 + text 1184×271) ===== */
+.s4{display:flex;flex-direction:column;align-items:center}
+.s4__imgbox{
+  width: calc(var(--w582) * var(--scale));
+  height: calc(var(--h570) * var(--scale));
+  border-radius: 10px; overflow:hidden;
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+.s4__textbox{
+  width: var(--content-w);
+  height: calc(271px * var(--scale));
+  display:flex; align-items:center;
+  
+}
+.s4__textbox p{
+  margin: 16px auto 0;
+  font-size: 32px; line-height: 1.6; max-width: var(--content-w);
+}
+
+/* ===== Section 5–6 (L: 582×640, R: 380×640) ===== */
+.s56{
+  column-gap: calc(96px * var(--scale));   /* more space to the right image */
+}
+.s56 .img-box:nth-child(1){
+  width: calc(var(--w582) * var(--scale));
+  height: calc(var(--h640) * var(--scale));
+}
+.s56 .img-box:nth-child(2){
+  width: calc(var(--w380) * var(--scale));
+  height: calc(var(--h640) * var(--scale));
+  margin-left: 150px;
+}
+
+
+/* ===== Section 7 (center image 984×581 + text 1178×319) ===== */
+.s7{display:flex;flex-direction:column;align-items:center}
+.s7__imgbox{
+  width: calc(984px * var(--scale));
+  height: calc(var(--h581) * var(--scale));
+  border-radius:10px; overflow:hidden;
+  box-shadow:0 8px 18px rgba(0,0,0,.12);
+}
+.s7__textbox{
+  width: calc(1178px * var(--scale));
+  height: calc(319px * var(--scale));
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  
+}
+.s7__textbox p{ font-size: 32px; line-height: 1.6; margin: 0; }
+
+/* ===== Section 8 (split: 584×640 each; text 32px, vertically centered) ===== */
+.s8 .img-box{
+  width: calc(var(--w584) * var(--scale));
+  height: calc(var(--h640) * var(--scale));
+}
+.s8 .text-box{
+  width: calc(var(--w584) * var(--scale));
+  height: calc(var(--h640) * var(--scale));
+  display:flex; align-items:center; justify-content:flex-start;
+}
+.s8 .text-box p{ font-size: 32px; line-height: 1.4; margin: 0; padding-top: 100px; }
+
+
+/* =========================================================
+   TABLET (768 × 8336)
+   - Content width 736 (16px side margin each)
+   - Scale = 736 / 1184 ≈ 0.622
+   - Splits stack vertically
+   ========================================================= */
+@media (max-width: 1024px){
+  :root{
+    --frame-w: 768px;
+    --content-w: 736px;
+    --scale: 0.622;
+  }
+  .frame{ min-height: 8336px; }
+  .split{ grid-template-columns: 1fr; row-gap: 16px; align-items:center; }
+  .s8 .text-box{ align-items:center; } /* keeps text vertically centered on tablet too */
+}
+
+/* =========================================================
+   MOBILE (412 × 5401)
+   - Content width 380 (16px side margins)
+   - Scale = 380 / 1184 ≈ 0.3216
+   ========================================================= */
+@media (max-width: 480px){
+  :root{
+    --frame-w: 412px;
+    --content-w: 380px;
+    --scale: 0.322;
+  }
+  .frame{ min-height: 5401px; }
+  .split{ grid-template-columns: 1fr; row-gap: 16px; align-items:center; }
+  /* If headings need to shrink on phone: */
+  .text-box h2{ font-size: var(--h2-mobile); }
+}
